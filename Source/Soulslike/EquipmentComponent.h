@@ -25,7 +25,12 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-		
+	UFUNCTION(BlueprintCallable)
+	void Equip(UDA_EquipmentItem* Equipment);
+
+	void Equip(UDA_WeaponEquipment* Weapon);
+
+	void Equip(UDA_ArmourEquipment* Armour);
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UDA_WeaponEquipment* PrimaryWeaponSlot;	

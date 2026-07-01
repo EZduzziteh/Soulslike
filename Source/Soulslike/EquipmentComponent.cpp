@@ -32,3 +32,29 @@ void UEquipmentComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	// ...
 }
 
+void UEquipmentComponent::Equip(UDA_EquipmentItem* Equipment)
+{
+	//Base Equip Router
+
+	UDA_WeaponEquipment* weapon = Cast<UDA_WeaponEquipment>(Equipment);
+	if (weapon != nullptr) {
+		Equip(weapon);
+	}
+
+	UDA_ArmourEquipment* armour = Cast<UDA_ArmourEquipment>(Equipment);
+	if (armour != nullptr) {
+		Equip(armour);
+	}
+
+}
+
+void UEquipmentComponent::Equip(UDA_WeaponEquipment* Weapon)
+{
+	//Equip Weapon
+}
+
+void UEquipmentComponent::Equip(UDA_ArmourEquipment* Armour)
+{
+	//Equip Armour
+}
+
