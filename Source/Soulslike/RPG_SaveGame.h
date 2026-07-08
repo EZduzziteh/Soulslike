@@ -13,5 +13,22 @@ UCLASS()
 class SOULSLIKE_API URPG_SaveGame : public USaveGame
 {
 	GENERATED_BODY()
-	
+
+public:
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FVector SavedPlayerLocation;
+
+
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int CollectedSouls;
+
+
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TArray<FName> PermanentlySlainEnemies;
+
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TArray<FName> TriggeredWorldEvents;
 };

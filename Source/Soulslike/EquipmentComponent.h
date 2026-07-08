@@ -7,6 +7,15 @@
 #include "DataAssets.h"
 #include "EquipmentComponent.generated.h"
 
+UENUM()
+enum SlotType {
+	HEAD,
+	TORSO,
+	LEGS,
+	FEET,
+	PRIMARY,
+	SECONDARY
+};
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SOULSLIKE_API UEquipmentComponent : public UActorComponent
@@ -26,11 +35,14 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	UFUNCTION(BlueprintCallable)
-	void Equip(UDA_EquipmentItem* Equipment);
+	void Equip(UDA_EquipmentItem* Equipment, SlotType slot);
 
-	void Equip(UDA_WeaponEquipment* Weapon);
+	void Equip(UDA_WeaponEquipment* Weapon, SlotType slot);
 
-	void Equip(UDA_ArmourEquipment* Armour);
+	void Equip(UDA_ArmourEquipment* Armour, SlotType slot);
+
+	UFUNCTION(BlueprintCallable)
+	void Unequip(SlotType slot);
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	UDA_WeaponEquipment* PrimaryWeaponSlot;	
